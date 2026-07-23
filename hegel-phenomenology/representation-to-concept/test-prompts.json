@@ -1,0 +1,16 @@
+{
+  "skill": "phenomenology-representation-to-concept",
+  "version": "0.1.0",
+  "source_book": "《精神现象学》— G. W. F. 黑格尔",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"‘大他者不存在’这句话在我的生活原则里到底表达了什么结构？不要只解释字面，也不要直接说它是废话。","expected_behavior":"激活本 skill，保留表象内容，提取主体、他者、依赖和行动关系。","notes":"政治/哲学口号的概念化。"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"请分析《天国：拯救》里‘成为骑士’这个叙事意象，它如何表达身份、承认和劳动的关系？","expected_behavior":"激活本 skill，先描写表象，再抽取关系并回测至少三个细节。","notes":"游戏叙事表象。"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"这个网络梗为什么能概括一种现实？请把它从图像和笑点转成可检验的社会关系概念。","expected_behavior":"激活本 skill，分析梗的角色、冲突、关系结构和概念化边界。","notes":"网络表象转译。"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"这部游戏的发行日期是什么？","expected_behavior":"不激活本 skill，因为这是事实查询。","notes":"诱饵：游戏资料。"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"请把这句中文直译成英文，不要解释。","expected_behavior":"不激活本 skill，因为用户明确不要概念分析。","notes":"诱饵：直译。"},
+    {"id":"edge-01","type":"edge_case","prompt":"我只给你一个标题，没有正文，你能直接分析它表达的完整结构吗？","expected_behavior":"先说明材料不足，最多提出待验证假设，不把补全内容当成原表象。","notes":"边界：材料残缺。"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "概念必须能回到表象细节，而不是凭空套标签。"
+}

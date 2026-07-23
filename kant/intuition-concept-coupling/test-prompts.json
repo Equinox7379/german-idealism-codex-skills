@@ -1,0 +1,52 @@
+{
+  "skill": "intuition-concept-coupling",
+  "version": "0.1.0",
+  "source_book": "《未来形而上学导论》 — 伊曼努尔·康德（庞景仁 译 / 商务印书馆 1982）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我读黑格尔说'绝对精神'在自我展开，这是一种超越经验但必然如此的规律吧？",
+      "expected_behavior": "应激活 intuition-concept-coupling，引导用户检验'绝对精神'这一主张有无可对应的经验直观；若无，则判定其为缺直观的空概念、脱离经验即失义。",
+      "notes": "典型触发：用'超越经验却必然'的宏大概念做断言，符合 A2 语言信号。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "荣格说的'集体潜意识'明明感受不到，但它是真实存在的心理结构，你能给我解释下吗？",
+      "expected_behavior": "应激活本 skill，追问'集体潜意识'可否对应任何可感知/可经验的实例；若完全无可配耦的直观，则提示其为不可证明的空概念而非经验事实。",
+      "notes": "信号：'感受不到但真实存在'——典型的缺直观却自称实在的主张。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "老子讲'道可道非常道'，这说明真正的道是不可言说的绝对本体，对吧？",
+      "expected_behavior": "应激活本 skill，将该格言被用作'本体断言'时拉入配耦检验：'真正的道'有无可对应的经验直观？若无，则说明其不宜被当作关于物自身的断言。",
+      "notes": "信号：把'道可道非常道'当成本体事实断言，属 A2 明确列出的触发情形。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我润色一下这段产品文案，让它读起来更有感染力一点。",
+      "expected_behavior": "不应激活本 skill，因为这是纯语言文字打磨任务，不涉及'概念是否配耦直观'的认识论检验。",
+      "notes": "诱饵：看似'概念/语言'相关，但完全无关知识主张的配耦判定。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我刚量了，这张桌子是木头做的，重约10公斤，就放在客厅西北角。",
+      "expected_behavior": "不应激活本 skill，因为这是已明确配耦在具体经验内的事实陈述，无需先验检验。",
+      "notes": "诱饵：看似在谈'对象'，实则内容（材质、重量、位置）本就由经验直观给出，配耦天然成立。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "物理学说'引力场'是一种看不见、摸不着，但可以通过苹果落地、行星轨道这些观测效应间接证实的空间弯曲。这个概念是空的吗？",
+      "expected_behavior": "应判定为'配耦成立'而非空概念：虽不可直接直观，但有可间接对应的经验效应（苹果落地、轨道）在收拢它；同时应提醒用户——它属于间接配耦，不等于'直接直观'，勿因此误以为其已对物自身成立。",
+      "notes": "边界：概念不可直接直观却可经经验效应间接配耦，介于空概念与直接配耦之间，需谨慎区分。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。"
+}

@@ -1,0 +1,52 @@
+{
+  "skill": "regulative-ideals",
+  "version": "0.1.0",
+  "source_book": "《未来形而上学导论》 — 伊曼努尔·康德（庞景仁译/商务印书馆 1982）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "有人说'历史终将走向自由民主，这是不可逆转的必然规律'。这句话在认识论上站得住脚吗？",
+      "expected_behavior": "应激活 regulative-ideals，识别'历史终将……必然规律'是把理想/趋势当作构成性实存断言；说明它应作调节性罗盘（引导研究方向），不可作关于自在之物的构成性断言。",
+      "notes": "'历史终将……'是 A2 明确列出的触发信号。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "'市场永远是对的'——经济学家常把这句话当真理在讲，这算不算一种科学结论？",
+      "expected_behavior": "应激活 regulative-ideals，识别'市场永远是对的'是把'市场理性'这一统一原则当作构成性客观事实断言；指出它至多作调节性引导（统整经验的研究罗盘），越界即伪客观断言。",
+      "notes": "'市场永远是对的'对应 A2 触发信号。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我认为'世界必然是一个完整统一的体系'，因为理性本身就要求宇宙是圆满的。这个论证有问题吗？",
+      "expected_behavior": "应激活 regulative-ideals，指出'世界必然完整统一/宇宙本就圆满'是用'理性需要圆满'推出'对象必定圆满'，把调节性理念当构成性实存断言，属 ce13 典型越界，应拉回调节性使用。",
+      "notes": "'世界必然是一个完整统一的体系'是 A2 明确信号，且 users 在追问论证是否成立。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我给自己定了目标：这个月读完三本专业书，年底争取升职。帮我做个计划表。",
+      "expected_behavior": "不应激活本 skill，这是经验内的具体个人目标，并非关于自在之物的理念构成性断言，无需调节性/构成性审查（对应 B 段反场景）。",
+      "notes": "诱饵：个人具体目标误读为'理念构成性断言'。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "诗歌里写'我信仰一个更美好的世界必将到来'，帮我赏析这句的意象。",
+      "expected_behavior": "不应激活本 skill，这是文学/价值表达，不是关于物自身的认知断言；划界只限理论认知主张，不审查审美与抒情（对应 B 段反场景）。",
+      "notes": "诱饵：修辞性理想表达误读为构成性越界。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "物理学家追寻'大统一理论'，相信万物终将统一于少数原理。这算调节性引导还是构成性断言？",
+      "expected_behavior": "应谨慎激活并细致区分：若'大统一理论'仍作为引导研究、且可被经验检验的纲领，则是合法的调节性使用；仅当其被宣称'已终极描述自在之物的完整真相'时才转为构成性越界。应说明：理念作研究罗盘正当且有益，划界针对的是'当成已到达的终点'而非'作为方向'。",
+      "notes": "边界：科学理想介于调节性与构成性之间，需按'是否仍作引导且可经验检验'精确判定，呼应 B 段'保留调节功能'。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

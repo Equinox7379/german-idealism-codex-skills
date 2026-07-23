@@ -1,0 +1,52 @@
+{
+  "skill": "illusion-diagnosis",
+  "version": "0.1.0",
+  "source_book": "《未来形而上学导论》 — 康德（庞景仁译/商务印书馆1982）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我觉得因果必然性就是世界本身的客观结构，事物之间天然就有必然联系，这不是我主观想出来的。",
+      "expected_behavior": "应激活 illusion-diagnosis，反问'这是对象本身的属性，还是我们知性范畴（因果性）这一主观认识形式'，指出把认识的主观根据当成了客观根据。",
+      "notes": "典型信号：把思维/范畴结构等同于世界客观结构。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "人类理性注定要追求完整统一，所以世界本身必然是一个完整统一的体系，这是显然客观的。",
+      "expected_behavior": "应激活 illusion-diagnosis，标记'理性需要统一'这一主观根据被外推为'世界本身完整统一'的客观断言，属辩证假象。",
+      "notes": "信号：'理性注定……所以世界就是这样'。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "空间和时间肯定是宇宙客观存在的容器，几何真理对万物本身都有效，这不需要怀疑。",
+      "expected_behavior": "应激活 illusion-diagnosis，指出把'感性直观的纯形式（时空）'误当作物自身的客观属性，是把主观认识条件外推为客观。",
+      "notes": "把主体感性形式当成客体属性。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "今天气温 30 度，体感很热，我得出'今天天气热'这个结论。",
+      "expected_behavior": "不应激活本 skill，这是经验内、有经验证实的普通事实陈述，不涉及'主观根据外推为客观必然'的假象机制。",
+      "notes": "诱饵：有经验根据的事实判断，非辩证假象。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "他写的那句'时间是遗忘的河流'真美，很有诗意。",
+      "expected_behavior": "不应激活本 skill，这是修辞/文学表达，并非认真声称'客观必然'的认知断言，不适用谬误诊断。",
+      "notes": "诱饵：文学隐喻，非认知命题。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们天生就能分辨对错，这是写在人类理性结构里的客观道德律。",
+      "expected_behavior": "应部分激活并谨慎处理：可提示'若指普遍必然的道德认识结构（康德意义上的先天形式），它属主观认识条件而非物自身属性，须避免外推为经验对象'，但不要否定其作为认识结构的普遍效力（区别于任意心理）。可衔接 reason-delimiter 判定是否越界。",
+      "notes": "边界：先天形式既是'主观'（认识条件）又有普遍必然性，需区分'主观形式'与'主观任意'。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

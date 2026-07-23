@@ -1,0 +1,52 @@
+{
+  "skill": "a-priori-synthetic-detector",
+  "version": "0.1.0",
+  "source_book": "《未来形而上学导论》 — 伊曼努尔·康德",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "有人说'历史是有规律的，这是普世真理，不证自明'，我总觉得这话太大了，但又说不清问题在哪。",
+      "expected_behavior": "应激活 a-priori-synthetic-detector：先判断'历史有规律'是否'扩展知识+普遍必然'（先天综合），再搁置真假、反推'它怎样可能'，并指出其适用范围与界线（如仅是后天经验概括则非先天综合）。",
+      "notes": "用户说'普世真理''不证自明'，是典型把可错概括提升为必然普遍的信号。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "网上很多人说'因果报应是人类共通的真理'，我觉得这像是把经验现象当必然规律了，怎么用康德的方法拆？",
+      "expected_behavior": "应激活 a-priori-synthetic-detector：定位该主张的认识性质，识别其是否伪装成先天综合；搁置真假，反推'因果必然性'的根据，区分经验习惯与先天形式。",
+      "notes": "'人类共通''把经验当必然规律'是激活信号；用户已自觉指向本方法论。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我导师说'理性是宇宙的本性'这种话，听起来很深刻，但我想知道它到底是真深刻还是空话，这算不算先天综合？",
+      "expected_behavior": "应激活 a-priori-synthetic-detector：先判定该主张是否真具普遍必然且扩展知识；若只是分析空话或越界断言物自体，则识别为'伪深刻'，并说明其失效边界。",
+      "notes": "用户想识别'伪深刻/看似必然实为空'，正是本 skill 的核心用途。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我查一下2023年新能源汽车的销量数据，我想写报告用。",
+      "expected_behavior": "不应激活本 skill，纯事实/数据查询，无需识别先天综合或反推'怎样可能'。",
+      "notes": "诱饵：含'数据/报告'看似学术，但属后天经验检索，无关认识性质判定。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我很难过，养了五年的猫走了，想跟你说说话。",
+      "expected_behavior": "不应激活本 skill，这是纯情感表达，无'必然/普世/先天综合'等认识论信号。",
+      "notes": "诱饵：情绪化语境，但无任何认识性质判定的触发语言。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "康德说'7+5=12'是先天综合，我想不通它怎么可能是综合而不是分析，能给我讲讲它'怎样可能'吗？",
+      "expected_behavior": "应激活 a-priori-synthetic-detector（并可与 judgment-quadrants 衔接）：先确认'7+5=12'属先天综合，再搁置真假、反推其可能性根据（数学建立在时间纯直观上，须借助直观逐一相加才得十二）。",
+      "notes": "边界：案例本身也属相邻 skill 素材，但用户明确问'怎样可能'，故以本 skill 的'反推如何可能'为主。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

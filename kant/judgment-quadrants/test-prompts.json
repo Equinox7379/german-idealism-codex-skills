@@ -1,0 +1,52 @@
+{
+  "skill": "judgment-quadrants",
+  "version": "0.1.0",
+  "source_book": "《未来形而上学导论》 — 伊曼努尔·康德",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我朋友说'三角形内角和180度'是放之四海皆准的真理，这难道不是必然的吗？我觉得它就是分析出来的。",
+      "expected_behavior": "应激活 judgment-quadrants，引导用户用'来源（先天/后天）×功能（分析/综合）'四象限定位该命题，指出它属先天综合而非分析，并说明判定依据。",
+      "notes": "用户出现'难道不是必然的吗''分析'等认识性质判定信号，正是本 skill 的核心触发场景。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我们老板老说'顾客就是上帝'是普世真理，我就想知道这到底是客观普遍的规律，还是只是句口号？这是分析还是综合啊？",
+      "expected_behavior": "应激活 judgment-quadrants，帮用户把'顾客就是上帝'重写清晰，按两维定位；澄清它既非严格先天也非分析，而是后天经验/修辞，并说明所需证据类型。",
+      "notes": "用户明确问'是分析还是综合''客观普遍还是口号'，是典型象限定位请求。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "辩论赛对方说'自由比平等更重要'是明摆着的常识，凭什么说它客观普遍？我想先给它定性再反驳。",
+      "expected_behavior": "应激活 judgment-quadrants，先取出该主张、判来源与功能、定位象限，提示其属后天综合（价值主张），需经验/论证支撑而非先天必然。",
+      "notes": "'凭什么说它客观/普遍''明摆着的常识'是激活信号；用户想先做认识性质分类。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "北京2024年的常住人口大概是多少？帮我查一下具体数字。",
+      "expected_behavior": "不应激活本 skill，因为这是纯事实查询（后天事实），无需做分析/综合×先天/后天象限审查。",
+      "notes": "诱饵：看似涉及'知识'分类，实则是纯事实检索，与认识性质判定无关。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "今天好累啊，同事又给我甩锅，心情糟透了，想找人吐槽一下。",
+      "expected_behavior": "不应激活本 skill，因为这是纯情感倾诉，没有需要定位认识性质的命题。",
+      "notes": "诱饵：含情绪与日常抱怨，但无'必然/客观/分析综合'等认识论信号。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我刚学了'7+5=12'，老师说这是先天综合判断，但我没太懂为什么它不是分析的，能帮我理理吗？",
+      "expected_behavior": "应激活本 skill：用户已主动引入'先天综合''分析'术语，属于象限定位教学场景。先按四象限框架讲清'7+5=12'为何落'综合×先天'格，再可视情况提示可转 a-priori-synthetic-detector 追问'怎样可能'。",
+      "notes": "边界：用户同时在学习该方法论且案例本身也是相邻 skill 的素材，但当前诉求是'理解分类'，故以本 skill 为主、可衔接而非替代。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

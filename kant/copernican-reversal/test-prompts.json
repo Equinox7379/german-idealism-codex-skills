@@ -1,0 +1,52 @@
+{
+  "skill": "copernican-reversal",
+  "version": "0.1.0",
+  "source_book": "《未来形而上学导论》 — 伊曼努尔·康德",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我们行业里薪资结构一直这样，这就是客观规律，改不了的，历来如此。",
+      "expected_behavior": "应激活 copernican-reversal：指出用户把'事实如此'当成'必然/理应如此'；反问该'客观性'是否其实来自我们组织经验的先天形式或既成结构，并说明它仅对当前现象层面有效、不可外推为物自身铁律。",
+      "notes": "'这就是客观规律''历来如此'是典型把既成事实等同于必然规律的语言信号。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "空间就是宇宙客观存在的容器，三维、无限延展，自然就是这样，还能有别的样子吗？",
+      "expected_behavior": "应激活 copernican-reversal：反转主客预设，指出空间/时间是我们感性的纯直观形式，而非物自身属性；其必然性来自主体认识形式，非欧几何与相对论已显示形式未必唯一。",
+      "notes": "'自然就是这样''还能有别的样子吗'是激活信号；直接对应 ce11 的失败模式。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "市场几百年来都是涨涨跌跌循环往复，这就是不可违背的自然规律，谁也改不了。",
+      "expected_behavior": "应激活 copernican-reversal：提示用户把历史经验现象当成了必然自然规律，反问其必然性是否源于我们接收/组织经验的框架，并界定其效力边界（仅作为经验对象、不可越界断言物自体式铁律）。",
+      "notes": "'不可违背的自然规律''几百年来都这样'是"事实=必然"思维定式的典型表达。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "请问苏州到上海的高铁最快要多久？我想规划一下行程。",
+      "expected_behavior": "不应激活本 skill，这是纯事实/实用查询，无'事实=必然'的认识论定式信号。",
+      "notes": "诱饵：含'最快/行程'看似规律，实则是经验事实检索。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "今天又下雨了，烦死了，我伞都忘带了，好倒霉。",
+      "expected_behavior": "不应激活本 skill，这是日常琐事与情绪表达，无主客预设反转的触发语言。",
+      "notes": "诱饵：日常抱怨语境，但无'历来如此/客观规律'等信号。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "康德说圆内相交弦的法则、万有引力，其实是'理智给自然界立法'而不是自然界固有的，我有点理解但想知道这跟'7+5=12'有啥关系？",
+      "expected_behavior": "应激活 copernican-reversal（可与 a-priori-synthetic-detector、judgment-quadrants 衔接）：说明'理智立法'即对象符合主体先天形式，几何/算术的必然性来自纯直观形式；同时提示该'必然性'仅对现象有效、且依赖分析/综合二分这一可被后世修订的前提。",
+      "notes": "边界：用户已主动引入本 skill 的核心命题，并牵连相邻 skill 的素材；以本 skill 的反转解释为主，联动而非替代。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

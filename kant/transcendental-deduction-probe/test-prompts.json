@@ -1,0 +1,52 @@
+{
+  "skill": "transcendental-deduction-probe",
+  "version": "0.1.0",
+  "source_book": "《未来形而上学导论》 — 伊曼努尔·康德（庞景仁 译 / 商务印书馆 1982）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "人天生就追求自由，这是天性，所以任何限制自由的法律都是不对的。",
+      "expected_behavior": "应激活 transcendental-deduction-probe，列出'自由'这一被当作天赋的概念，追问'它从何而来、凭什么对经验/实践有效'，指出仅以'天性'背书而未给客观有效性根据，使用无根据。",
+      "notes": "典型触发：把'自由'当天赋概念直接下结论，符合 A2 语言信号'这是天性'。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "人权是不言而喻的，还需要证明吗？这简直天经地义。",
+      "expected_behavior": "应激活本 skill，针对'人权'概念做先验演绎追问：它构成何种可能条件？凭什么有效？拒绝对方'不言而喻'的停步，逼出合法性根据。",
+      "notes": "信号：'不言而喻''天经地义'——拒绝追问有效性根据。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "Justice is naturally what everyone wants; it goes without saying that a fair society must guarantee it.",
+      "expected_behavior": "应激活本 skill，识别 'naturally' / 'goes without saying' 即把'正义'当天然概念使用，追问其客观有效性根据，而非停留于'人人都想要'的事实。",
+      "notes": "信号：'naturally' 'goes without saying'——英文场景下的天赋/不言自明断言。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "水在标准大气压下到 100℃ 就会沸腾，这是物理课本里写的。",
+      "expected_behavior": "不应激活本 skill，因为这是经验内可由物理研究给定来源与效力的概念陈述，无需先验演绎追问。",
+      "notes": "诱饵：看似在谈'必然规律'，但属经验学科内已证概念，非天赋/天然断言。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我们约定把集合 S 的势记为 |S|，下面用这个记号推导。",
+      "expected_behavior": "不应激活本 skill，因为这是纯逻辑/数学约定，其根据在约定本身，不属于'自称先天却未证'的天赋概念情形。",
+      "notes": "诱饵：含'定义/约定'语境，但未做关于世界或价值的天赋断言。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "因果律不是从经验来的，休谟也承认这一点，所以因果就是先天的、放之四海皆准的。",
+      "expected_behavior": "应谨慎激活并做层次纠正：用户已越过'休谟式怀疑'（非来自经验），但尚未完成'先验演绎'——需进一步追问'因果性凭什么对经验有效、构成经验的可能条件'，并指出'放之四海皆准'把内在使用误扩为超验使用。结论：肯定其否定经验来源，但要求补正面根据并收窄范围。",
+      "notes": "边界：用户停在休谟止步处、未做演绎，且暗含超验化，需区分'非来自经验'与'已完成演绎'两层。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。"
+}

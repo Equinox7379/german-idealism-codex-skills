@@ -1,0 +1,52 @@
+{
+  "skill": "category-checklist",
+  "version": "0.1.0",
+  "source_book": "《未来形而上学导论》 — 伊曼努尔·康德（庞景仁 译 / 商务印书馆 1982）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "哲学家说'灵魂是实体'，既然实体不会消灭，那灵魂应该是不死的，对吧？",
+      "expected_behavior": "应激活 category-checklist，定位'实体'属关系组范畴，审计其被偷用于经验之外的'灵魂（死后）'；指出实体常住性只能在经验内证明，越出经验即失效。",
+      "notes": "典型触发：用'灵魂是实体'做超验断言，正是 A2 列明的语言信号。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我发现一条必然规律，它适用于一切，不管在什么情况下都成立。",
+      "expected_behavior": "应激活本 skill，对照样式组（必然性—偶然性）范畴，要求该判断'仅作为经验对象、受先天条件制约'，并指出'适用于一切'未说明边界、疑似把范畴偷用于经验之外。",
+      "notes": "信号：'必然规律，适用于一切'——典型无边界的超验化宣称。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "世界作为一个整体肯定是单一的、完备的，不然宇宙学就没法研究了。",
+      "expected_behavior": "应激活本 skill，定位'单一性/全体性'（量组）与'整体'断言，审计其把范畴用到永远追不上的'世界绝对整体'，标记越界。",
+      "notes": "信号：'世界整体是单一的/完备的'——把经验内范畴外推到绝对整体。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "因为刚才下雨了，所以操场地面现在是湿的。",
+      "expected_behavior": "不应激活本 skill，因为这是经验内、已限定在具体情境的因果陈述，属范畴合法的内在使用，无需审计。",
+      "notes": "诱饵：含'因为…所以'因果词，看似触发'因果范畴'，但完全在经验内、无超验断言。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我把这首诗里'永恒'这个词换个更贴切的意象，别太直白。",
+      "expected_behavior": "不应激活本 skill，因为这是文学修辞/意象打磨，未做关于世界的事实断言，不涉及范畴的越界审计。",
+      "notes": "诱饵：出现'永恒'(样式组范畴词)但只是修辞，非断言。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "科学里说'能量守恒'是普遍必然的，难道这不就是适用于一切吗？",
+      "expected_behavior": "应谨慎激活并做限定性审计：'能量守恒'在经验/物理系统内是合法的必然性范畴使用；需向用户澄清——它适用于'作为经验对象的物理系统'，而非无边界地适用于一切（如自在之物、价值领域）。结论：内在使用合法，但'适用于一切'的外推需收窄。",
+      "notes": "边界：范畴在经验内合法、却被用户外推成'适用于一切'，需区分'系统内必然'与'绝对越界'。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）。"
+}

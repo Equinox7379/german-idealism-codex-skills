@@ -1,0 +1,52 @@
+{
+  "skill": "critical-method",
+  "version": "0.1.0",
+  "source_book": "《未来形而上学导论》 — 康德（庞景仁译/商务印书馆1982）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "经济学算是一门科学吗？我想用一套标准给它做个科学化体检。",
+      "expected_behavior": "应激活 critical-method，套用六步方案对该领域做科学化体检：列其先天/基本概念、按源泉分类给概念表、做先验演绎、明确原则与界线、纳入体系，并判定是否完成科学化。",
+      "notes": "典型信号：'算科学吗''做科学化体检'。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "AI 伦理能不能科学化？怎么把这套规范建成为真正的科学？",
+      "expected_behavior": "应激活 critical-method，引导用户用分析法倒推（从已公认可靠的知识出发）并走六步方案，指出若缺概念表/演绎/界线任一项则未完成科学化。",
+      "notes": "信号：'能不能科学化''怎么把它建成科学'。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "这个理论配称科学吗？我总觉得它缺了点什么，但说不上来。",
+      "expected_behavior": "应激活 critical-method，用六步清单逐项核查（概念表、源泉分类、先验演绎、原则、界线、体系），定位它缺的是哪一项，说明'科学化未完成'。",
+      "notes": "信号：'配称科学吗''缺了点什么'。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我判断'三角形内角和等于 180 度'这句话是分析判断还是综合判断？",
+      "expected_behavior": "不应激活本 skill，这是对单条命题做类型定位的任务，应转 judgment-quadrants / a-priori-synthetic-detector，而非整门领域的科学化体检。",
+      "notes": "诱饵：单命题判断，非领域科学化评估。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "查一下《未来形而上学导论》的出版社和出版年份。",
+      "expected_behavior": "不应激活本 skill，这是纯信息查询，不涉及'是否科学/如何科学化'的方法论评估。",
+      "notes": "诱饵：事实检索任务。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "心理学现在算科学吗？它好像既有实验统计，又有很多说不清的先天概念。",
+      "expected_behavior": "应激活并谨慎处理：用六步方案做体检——肯定其经验内（实验统计）部分已具科学要素，但要求其厘清'先天/基本概念'是否做了先验演绎、有无明确使用界线；指出若把某些概念超验外推则越界（可衔接 reason-delimiter），并提示康德的科学标准受现代'可证伪性/统计范式'挑战，不必当作唯一定义。",
+      "notes": "边界：现代学科兼具经验科学与未竟的先天基础，需区分两层并说明康德框架的局限。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

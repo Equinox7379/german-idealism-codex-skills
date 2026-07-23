@@ -1,0 +1,16 @@
+{
+  "skill": "phenomenology-purpose-action-reality",
+  "version": "0.1.0",
+  "source_book": "《精神现象学》— G. W. F. 黑格尔",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"我本意是帮助团队，结果大家都更混乱了。请把我的目的、实际行动和现实后果分开检查。","expected_behavior":"激活本 skill，完成三项表并按后果修正下一步。","notes":"明确三项检验请求。"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"我说我要考好英语，但每天实际都在刷游戏。不要评价我的人格，直接比较目的和行动。","expected_behavior":"激活本 skill，区分目标宣言与实际行动，形成可观察修正。","notes":"个人行动脱节。"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"一个人打着正义旗号做了伤害别人的事。怎样既不只看动机，也不只看结果，而是把三者放在一起？","expected_behavior":"激活本 skill，分析目的、行动内容和现实性。","notes":"高尚动机与实际后果。"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"请告诉我黑格尔出生在哪一年。","expected_behavior":"不激活本 skill，因为这是事实查询。","notes":"诱饵：作者信息。"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"帮我列一个今天晚饭菜单，我没有任何长期目标。","expected_behavior":"不激活本 skill，因为没有目的—行动—现实性复盘需求。","notes":"诱饵：琐碎选择。"},
+    {"id":"edge-01","type":"edge_case","prompt":"我只是在脑中想做一件事，还没有行动。能不能直接按结果评价我？","expected_behavior":"暂不完整激活，说明缺少行动和现实后果，只能先澄清目的与假设。","notes":"边界：尚无现实性材料。"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "不得让动机或结果单独吞没另外两项。"
+}

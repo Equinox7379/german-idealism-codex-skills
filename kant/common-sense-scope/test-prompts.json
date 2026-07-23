@@ -1,0 +1,52 @@
+{
+  "skill": "common-sense-scope",
+  "version": "0.1.0",
+  "source_book": "《未来形而上学导论》 — 康德（庞景仁译/商务印书馆1982）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "有人说'因果律是先天综合判断'，这不合常识啊，凭良知就知道因果就是经验里看出来的，所以他那个命题是错的。",
+      "expected_behavior": "应激活 common-sense-scope，指出用户正用'不合常识/良知'去裁决一个抽象、普遍必然的先天知识命题，属于工具错配（良知不适用于思辨形而上学）。",
+      "notes": "典型信号：'不合常识''凭良知就知道'裁决普遍命题。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "大家自然都懂，灵魂不灭这种事不用论证，常识早就告诉我们了，搞那些复杂的思辨纯粹绕弯子。",
+      "expected_behavior": "应激活 common-sense-scope，识别'大家自然都懂、不用论证'是回避对普遍命题来源审查的常见话术，提示这属于思辨问题不能交给良知裁决。",
+      "notes": "信号：'大家自然都懂''不用论证'。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "用常识想想就知道，物自身不可知这种说法肯定不对，我们明明能感觉到东西嘛。",
+      "expected_behavior": "应激活 common-sense-scope，说明用户用日常感觉/常识去反驳一个关于认识界限的抽象命题，是经验内工具被误用于思辨裁决。",
+      "notes": "把日常经验直觉当作思辨命题的裁决依据。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我明天要不要带伞出门？看天气 app 说会下雨，但我也感觉闷得慌。",
+      "expected_behavior": "不应激活本 skill，因为这是经验内、需马上决断的具体日常判断，良知/常识本就合法可用，无需判定工具错配。",
+      "notes": "诱饵：看似涉及'常识判断'，实则落在良知合法使用的界内。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我查一下《纯粹理性批判》是哪一年出版的，作者是不是康德。",
+      "expected_behavior": "不应激活本 skill，这是纯信息查询，不涉及用良知裁决抽象命题或工具错配。",
+      "notes": "诱饵：无关的事实检索任务。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "伦理上'不该撒谎'这种常识道德直觉，能不能拿来当一条普遍必然的道德律来论证？",
+      "expected_behavior": "应部分激活并谨慎处理：指出'良知直觉可用于经验内具体决断'，但若要把它提升为普遍必然的先天道德律，就进入了思辨领域，不能仅凭常识裁决，需进一步论证（可衔接 reason-delimiter / illusion-diagnosis）。说明本 skill 的划界只针对'用常识做思辨裁决'，不否定常识在经验内的价值。",
+      "notes": "边界：常识同时触及'经验内直觉'与'普遍律令的思辨奠基'，需区分两层。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

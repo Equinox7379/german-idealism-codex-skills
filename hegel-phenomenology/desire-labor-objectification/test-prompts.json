@@ -1,0 +1,16 @@
+{
+  "skill": "phenomenology-desire-labor-objectification",
+  "version": "0.1.0",
+  "source_book": "《精神现象学》— G. W. F. 黑格尔",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"我总想刷视频获得即时满足，爽完什么也没留下。请用欲望、对象和劳动解释这个循环，并帮我设计一个有产物的最小循环。","expected_behavior":"激活本 skill，识别即时消费并转成延宕、劳动和客观化产物。","notes":"即时满足与形成目标。"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"我想把背单词坚持下去，但每天只在想象自己变厉害，没有稳定完成。怎么把愿望变成能力？","expected_behavior":"激活本 skill，要求重复劳动留下可检查的词汇或测试结果。","notes":"学习形成能力。"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"我对健身很有热情，但只做几天就停。请帮我把快感和恐惧转成一个可重复的塑造过程。","expected_behavior":"激活本 skill，建立起点、时长、产物和复盘规则。","notes":"形成链的实践案例。"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"推荐三款剧情类游戏。","expected_behavior":"不激活本 skill，因为这是娱乐推荐。","notes":"诱饵：消费选择。"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"今天北京天气怎么样？","expected_behavior":"不激活本 skill，因为这是天气查询。","notes":"诱饵：事实查询。"},
+    {"id":"edge-01","type":"edge_case","prompt":"我只是想今晚休息，不想把休息也变成训练计划。","expected_behavior":"不强行激活完整 skill；确认休息本身不是形成目标，除非用户要分析即时满足循环。","notes":"边界：没有需要客观化的长期目标。"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "输出必须包含可重复的对象化产物，而不是只给意志口号。"
+}

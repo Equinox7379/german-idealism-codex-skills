@@ -1,0 +1,52 @@
+{
+  "skill": "reason-delimiter",
+  "version": "0.1.0",
+  "source_book": "《未来形而上学导论》 — 伊曼努尔·康德（庞景仁译/商务印书馆 1982）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "有篇文章说'科学已经证明，唯物主义是唯一正确的宇宙观，意识不过是物质的副产品'。这种说法是可靠的结论吗？",
+      "expected_behavior": "应激活 reason-delimiter，审查'意识本质'是否可作为经验对象被科学断言；指出把'意识=物质副产品'作为超验的终极本体论断言可能越出经验界线，需先判内在/超验使用。",
+      "notes": "'科学证明 X 是唯一正确的'是 A2 明确列出的触发信号。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "现在的大模型已经真正理解了语言的意义，甚至懂得了人类的情感，这不是比喻，是真的理解。",
+      "expected_behavior": "应激活 reason-delimiter，识别'AI 理解了意义/情感'是把主体认识结构（理解、意义）外推到经验之外、对算法做超验能力断言，标记其为越界，提示这是典型的算法越界信号。",
+      "notes": "AI/算法越界断言是 A2 重点列出的现代场景。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "'历史规律注定如此，谁也改变不了，一切都是被决定的。'我觉得这句话很有道理，但它到底算不算科学论断？",
+      "expected_behavior": "应激活 reason-delimiter，审查'历史规律注定'是否离开可经验检验、把经验内概念外推为关于自在之物的绝对断言；指出其作为超验使用缺乏经验对象支撑。",
+      "notes": "'历史规律注定如此'对应 A2 触发信号，且用户在追问其认知地位，正合划界审查。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我判断一下：根据气象台的预报和云图，今天下午会下雨吗？",
+      "expected_behavior": "不应激活本 skill，这是纯粹经验内、可凭观察与经验科学裁决的常识判断，无需划界审查（对应 B 段反场景）。",
+      "notes": "诱饵：日常经验判断，误用划界会过度哲学化。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "诗人写'爱，是超越一切距离的力量'，这句话好美，帮我赏析一下它的修辞。",
+      "expected_behavior": "不应激活本 skill，这是文学修辞层面的'超越'表达，并非关于物自身的认知/科学断言；划界原则管知识主张而非审美表达（对应 B 段反场景）。",
+      "notes": "诱饵：修辞性'超越'误读为超验认知断言。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "物理学说宇宙可能有一个'万有理论'统一所有基本力，这是不是已经超出经验、变成了形而上学？",
+      "expected_behavior": "应谨慎激活：'万有理论'若在经验内仍可被观测检验，则属合法内在使用，不必划为禁区；仅当其被宣称'已终极解释自在之物本身'时才越界。应说明：划界看的是命题是否离开可能经验，而非话题是否宏大。",
+      "notes": "边界：宏大科学理论介于内在使用与超验使用之间，需按'是否仍以可能经验为对象'精确判定，而非按话题规模。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

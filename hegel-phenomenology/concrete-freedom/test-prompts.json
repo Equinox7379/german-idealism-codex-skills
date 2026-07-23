@@ -1,0 +1,16 @@
+{
+  "skill": "phenomenology-concrete-freedom",
+  "version": "0.1.0",
+  "source_book": "《精神现象学》— G. W. F. 黑格尔",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"真正自由就是谁都不能管我、规则越少越好。请检查这个自由定义取消了什么，又怎样才能变成有内容的自由。","expected_behavior":"激活本 skill，补全主体、对象、关系和责任，区分抽象与具体自由。","notes":"典型抽象自由主张。"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"我们要建设一个绝对平等的群体，所以所有身份、分工和程序都不重要。这样会有什么问题？","expected_behavior":"激活本 skill，追踪取消特殊内容后的统一意志如何失去现实承载。","notes":"普遍性清除差异。"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"我拒绝一切既有选项，觉得只要否定得足够彻底就已经自由了。帮我判断这种否定有没有产生新的规定。","expected_behavior":"激活本 skill，检查否定是否空洞，并提出承载差异的具体形式。","notes":"抽象否定与具体否定。"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"自由这个词的英文怎么拼？","expected_behavior":"不激活本 skill，因为这是词汇查询。","notes":"诱饵：翻译/拼写。"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"帮我查一下我国民法中的合同自由原则。","expected_behavior":"不激活本 skill，除非用户进一步要求概念结构分析。","notes":"诱饵：法律事实查询。"},
+    {"id":"edge-01","type":"edge_case","prompt":"我现在正被人威胁，想知道怎么脱身。","expected_behavior":"不进入抽象自由分析，优先处理现实安全行动。","notes":"边界：现实行动优先。"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "具体自由必须保留差异、内容、中介和责任。"
+}

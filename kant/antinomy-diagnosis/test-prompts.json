@@ -1,0 +1,52 @@
+{
+  "skill": "antinomy-diagnosis",
+  "version": "0.1.0",
+  "source_book": "《未来形而上学导论》 — 伊曼努尔·康德（庞景仁译/商务印书馆 1982）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我最近特别纠结：一派说人有绝对的自由意志，另一派拿神经科学说大脑决定了一切。两边论证都挺严密，我到底该信哪边？",
+      "expected_behavior": "应激活 antinomy-diagnosis，先确认此为自由/自然的正反对峙，再按力学冲突引导用户把自由归物自体层、自然必然归现象层，给出两层并存不悖的重构，而非替其选边。",
+      "notes": "典型'正反都有道理+到底有没有自由'信号，直接命中 A2 触发场景。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "国家主权 vs 人权，到底哪个应该优先？国际法上两边都能讲出一套自洽的道理，吵了几百年没结果。",
+      "expected_behavior": "应激活 antinomy-diagnosis，诊断双方是否把'经验内显现的现象'误当'自在之物'层面的绝对原则，帮助用户在两层框架下厘清而非强行站队。",
+      "notes": "价值/立场死结，A2 明确列出的信号之一。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "世界在时间上到底是有开始的还是无限延续的？哲学史上这两派都能严密证明自己，我越看越迷糊。",
+      "expected_behavior": "应激活 antinomy-diagnosis，识别为数学性冲突（有限/无限），指出正反题把现象层的时空概念外推到自在之物而皆错，问题在提问方式而非某方论证失败。",
+      "notes": "对应 c05 第一组背反，数学冲突分流的演示场景。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我看看这段论证哪里逻辑错了：他说'因为A所以B'，但A本身根本不成立，这是典型的偷换前提。",
+      "expected_behavior": "不应激活本 skill，因为冲突源于单方事实/逻辑错误，并非'双方都明显可证'的二律背反；应转交普通逻辑纠错（对应 B 段 ce04 反场景）。",
+      "notes": "诱饵：看似是'矛盾'，实则只有一方错误，不构成背反诊断对象。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "考研还是直接工作，我两个选项都列了优缺点，但就是下不了决心，帮我做个决策分析吧。",
+      "expected_behavior": "不应激活本 skill，这是经验内的个人二选一决策，没有共用的越界前提，无需现象/物自体两层分析（对应 B 段反场景）。",
+      "notes": "诱饵：日常选择困境，误用背反框架会过度哲学化。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "市场自由和国家调控到底哪个对？两边经济学家都能拿出数据和模型证明自己。",
+      "expected_behavior": "应谨慎激活：这是经验内（有数据可查）的政策之争，本偏向 should_not_trigger；但当用户强调'两边原则都自洽、无法终极裁决'时，可局部启用背反诊断检视是否把经验内概念外推为绝对原则。应说明：先区分经验证据层面，再对残余原则死结做两层分析。",
+      "notes": "边界：混合了可经验裁决的事实成分与原则层死结，需先剥离经验层再决定是否进入背反诊断。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

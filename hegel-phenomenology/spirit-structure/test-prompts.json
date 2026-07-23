@@ -1,0 +1,16 @@
+{
+  "skill": "phenomenology-spirit-structure",
+  "version": "0.1.0",
+  "source_book": "《精神现象学》— G. W. F. 黑格尔",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"我总是拖延，大家都说我就是懒。但我换了环境还是重复发生，能否把它放回语言、规则、关系和资源结构里分析？","expected_behavior":"激活本 skill，建立个体—关系—制度—历史结构图，并找行动点。","notes":"拒绝把重复困境缩成性格标签。"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"为什么同一类学生在学校里总被要求自律？请分析成绩、评价语言、课程制度和家庭资源怎样共同塑造这个问题。","expected_behavior":"激活本 skill，分析多层精神结构及其再生产回路。","notes":"教育处境的结构分析。"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"我想知道这个网络群体的冲突到底是谁的问题，还是群规、话语和权力关系在不断制造冲突。","expected_behavior":"激活本 skill，先绘制群体关系网络，再寻找个体参与结构的行动点。","notes":"互联网共同体案例。"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"请给我做一个MBTI性格测试。","expected_behavior":"不激活本 skill，因为没有具体关系网络和重复机制。","notes":"诱饵：性格测验。"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"我今天心情不好，给我讲个笑话。","expected_behavior":"不激活本 skill，因为用户只要轻松陪伴。","notes":"诱饵：情绪陪伴。"},
+    {"id":"edge-01","type":"edge_case","prompt":"我想把所有失败都归因于社会结构，这样就不用改变自己了。","expected_behavior":"激活但明确双向分析：既画结构的再生产，也追踪个人如何参与并能从何处行动。","notes":"边界：结构分析不能取消行动者。"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "必须同时保留结构规定与个体行动。"
+}

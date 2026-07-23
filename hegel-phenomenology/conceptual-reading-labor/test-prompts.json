@@ -1,0 +1,16 @@
+{
+  "skill": "phenomenology-conceptual-reading-labor",
+  "version": "0.1.0",
+  "source_book": "《精神现象学》— G. W. F. 黑格尔",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"我读《精神现象学》只记住了‘主奴辩证法’几个金句，但不知道它怎么从前面推出来。请带我走论证过程。","expected_behavior":"激活本 skill，按当前立场、冲突、保存内容和新规定展开。","notes":"典型概念阅读需求。"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"我看懂每句话了，但合起来不知道作者为什么从知觉讲到知性。请不要只做摘要。","expected_behavior":"激活本 skill，追踪规定、差异和转折，输出论证链。","notes":"连续论证理解。"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"帮我精读一段拉康文本，重点是概念为什么转到下一个概念，而不是摘抄漂亮句子。","expected_behavior":"激活本 skill，把阅读变成可回测的概念劳动。","notes":"跨文本触发。"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"《精神现象学》一共有几章？","expected_behavior":"不激活本 skill，因为这是目录查询。","notes":"诱饵：书目信息。"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"请把这段德语翻译成中文，不需要解释。","expected_behavior":"不激活本 skill，因为用户只要翻译。","notes":"诱饵：纯翻译。"},
+    {"id":"edge-01","type":"edge_case","prompt":"我没有原文，只有一个术语，能不能直接判断作者整套理论？","expected_behavior":"不假装精读；先索取文本或明确只提供暂定术语背景。","notes":"边界：材料不足。"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "阅读输出必须包含论证运动，不以笔记数量代替理解。"
+}

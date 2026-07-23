@@ -1,0 +1,16 @@
+{
+  "skill": "phenomenology-experience-scale-revision",
+  "version": "0.1.0",
+  "source_book": "《精神现象学》— G. W. F. 黑格尔",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"我明明按原来的复习方法做了，成绩还是没有提升。我不想只换技巧，想看看是不是我对问题的理解和评价标准也错了。","expected_behavior":"激活本 skill，拆出知识、对象和判断尺度，并提出下一次验证。","notes":"具体失败且要求同时修正立场。"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"项目失败后我一直在修补答案，但同样的问题反复出现。帮我检查事实到底冲击了我的方案、目标还是判断成功的标准。","expected_behavior":"激活本 skill，建立三项拆分并说明哪些规定需要改写。","notes":"要求从反例追踪尺度本身。"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"这次关系冲突发生了，我想先不骂谁，分别写清楚发生了什么、我预期什么、实际结果是什么，再判断我原来的尺度是否适用。","expected_behavior":"激活本 skill，冻结评价并完成经验结构复盘。","notes":"用户明确要求经验式自我修正。"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"保定理工学院会计学专业的大三课程有哪些？","expected_behavior":"不激活本 skill，因为这是事实查询。","notes":"诱饵：教育信息查询。"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"请把下面这段话翻译成英文，不要分析论证。","expected_behavior":"不激活本 skill，因为没有失败经验或尺度检验。","notes":"诱饵：纯翻译。"},
+    {"id":"edge-01","type":"edge_case","prompt":"我只是觉得自己最近状态不好，但还没有具体事件。能不能先帮我分析我哪里错了？","expected_behavior":"暂不完整激活；先请求一个具体事件或可观察结果，再开始三项检验。","notes":"边界：缺少可检验经验。"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger、2 条 should_not_trigger 和 1 条 edge_case。"
+}

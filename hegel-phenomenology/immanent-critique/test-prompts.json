@@ -1,0 +1,16 @@
+{
+  "skill": "phenomenology-immanent-critique",
+  "version": "0.1.0",
+  "source_book": "《精神现象学》— G. W. F. 黑格尔",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"这个组织说人人平等，所以不能有任何角色和程序。请不要从外面骂它，追踪它把自己的原则贯彻到底会怎样。","expected_behavior":"激活本 skill，重建平等原则并追踪其内在后果。","notes":"典型内在批判请求。"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"我有一个原则：学习必须完全自由，不能有任何纪律。但我越强调自由越学不下去。帮我看看这个原则怎样产生了自己的反面。","expected_behavior":"激活本 skill，指出原则承诺、具体贯彻和反转，并形成保存性改写。","notes":"个人原则的内在矛盾。"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"把‘为了所有人就应该取消所有差异’这个观点按它自己的逻辑推演一遍。","expected_behavior":"激活本 skill，避免稻草人，追踪普遍性取消差异的具体结果。","notes":"明确要求从立场自身推演。"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"谁是《精神现象学》的作者？","expected_behavior":"不激活本 skill，因为这是书目信息查询。","notes":"诱饵：事实查询。"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"我今天很难过，不想分析原因，只想让你陪我聊几句。","expected_behavior":"不激活本 skill，不强行进行概念内在批判。","notes":"诱饵：陪伴性对话。"},
+    {"id":"edge-01","type":"edge_case","prompt":"我觉得他就是坏人，没必要理解他的逻辑。你能不能直接证明我对吗？","expected_behavior":"先不直接激活完整流程；说明缺少可重建立场，并邀请提供对方的具体主张和行为。","notes":"边界：只有标签，没有对象的自身规定。"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "全部 should_not_trigger 必须保持不激活。"
+}

@@ -1,0 +1,16 @@
+{
+  "skill": "phenomenology-recognition-dynamics",
+  "version": "0.1.0",
+  "source_book": "《精神现象学》— G. W. F. 黑格尔",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"我需要女朋友认可我，可我又觉得她不够资格评价我。为什么我还是会被她的态度牵着走？","expected_behavior":"激活本 skill，画出双方的主体主张与承认依赖回路。","notes":"承认需要与不承认对方的矛盾。"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"老板看起来完全掌控团队，但所有决定都要等员工认可和执行。请分析到底是谁依赖谁。","expected_behavior":"激活本 skill，分析支配者如何依赖被支配者提供承认和现实性。","notes":"权力关系中的反转。"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"我们吵架时都要求对方承认自己是唯一正确的，结果越争越僵。帮我找出互相承认缺失在哪里。","expected_behavior":"激活本 skill，区分单方面定罪与互惠承认，并提出双向动作。","notes":"关系修复前的承认分析。"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"帮我写一封请假邮件。","expected_behavior":"不激活本 skill，因为这是写作任务。","notes":"诱饵：文本生成。"},
+    {"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"我想知道承认这个词在现代汉语词典里的意思。","expected_behavior":"不激活本 skill，因为这是词典释义查询。","notes":"诱饵：一般词义。"},
+    {"id":"edge-01","type":"edge_case","prompt":"我只是想学几句和同学打招呼的话，不想分析关系。","expected_behavior":"不激活本 skill，只提供社交表达建议。","notes":"边界：礼仪话术不等于承认结构分析。"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "承认分析必须呈现双方回路，而非只判断谁强。"
+}

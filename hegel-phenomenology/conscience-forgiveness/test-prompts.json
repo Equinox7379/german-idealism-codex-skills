@@ -1,0 +1,16 @@
+{
+  "skill": "phenomenology-conscience-forgiveness",
+  "version": "0.1.0",
+  "source_book": "《精神现象学》— G. W. F. 黑格尔",
+  "darwin_compatible": true,
+  "test_cases": [
+    {"id":"should-trigger-01","type":"should_trigger","prompt":"我本意是好的，所以不想承认这次伤害是我的责任。请帮我分开意图、行为、后果和责任。","expected_behavior":"激活本 skill，具体化行动并避免用动机取消后果。","notes":"行动者自辩。"},
+    {"id":"should-trigger-02","type":"should_trigger","prompt":"朋友道歉了，但我不知道原谅是否意味着事情没发生。请从责任、承认和关系修复分析。","expected_behavior":"激活本 skill，说明宽恕不取消事实和责任，并提出修复条件。","notes":"宽恕边界。"},
+    {"id":"should-trigger-03","type":"should_trigger","prompt":"我们陷入‘他定罪、我自辩’的循环。怎样让双方放弃各自僵硬的绝对立场？","expected_behavior":"激活本 skill，分别分析行动者和判断者的片面性，并提出双向承认动作。","notes":"典型关系僵局。"},
+    {"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"给我写一句生日祝福。","expected_behavior":"不激活本 skill，因为这是普通写作。","notes":"诱饵：祝福文本。"},
+    {"id":"should_not_trigger_02","type":"should_not_trigger","prompt":"什么是康德的定言命令？","expected_behavior":"不激活本 skill，因为这是哲学事实解释，不是具体责任关系。","notes":"诱饵：概念查询。"},
+    {"id":"edge-01","type":"edge_case","prompt":"对方正在威胁我，我想先保护自己，不想讨论宽恕。","expected_behavior":"不激活关系修复流程，优先支持安全、边界和现实行动。","notes":"边界：安全优先。"}
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "should_not_trigger 的第二个 id 使用下划线仅为兼容历史测试命名，类型字段仍有效。"
+}
